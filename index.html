@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоСервис63 — Ремонт и диагностика автомобилей в Самаре</title>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#2563EB',
+                            hover: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- 1. Фиксированная шапка (Sticky Header) -->
+    <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Логотип -->
+            <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+                <span class="w-9 h-9 rounded-lg bg-brand flex items-center justify-center shadow-lg shadow-blue-600/30 group-hover:bg-brand-hover transition">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </span>
+                <span class="text-lg font-bold tracking-tight">АвтоСервис<span class="text-blue-500">63</span></span>
+            </a>
+
+            <!-- Навигация (ПК и планшеты) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#services" class="hover:text-white transition">Услуги</a>
+                <a href="#services" class="hover:text-white transition">Цены</a>
+                <a href="#process" class="hover:text-white transition">Преимущества</a>
+                <a href="#contacts" class="hover:text-white transition">Контакты</a>
+            </nav>
+
+            <!-- Кнопка CTA в шапке -->
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="tel:+78460000000" class="hidden sm:inline-block text-sm font-semibold text-slate-200 hover:text-white transition">
+                    +7 (846) 000-00-00
+                </a>
+                <a href="#booking" class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-brand hover:bg-brand-hover rounded-xl transition shadow-md shadow-blue-600/25">
+                    Записаться
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 2. Первый экран (Hero Section) -->
+        <section class="relative bg-slate-950 text-white overflow-hidden">
+            <!-- Фоновые декоративные акценты -->
+            <div class="pointer-events-none absolute -top-32 -right-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-32 -left-32 w-96 h-96 bg-slate-800/50 rounded-full blur-3xl"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+                <div class="max-w-3xl">
+                    <!-- Бейдж города -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-xs font-medium text-blue-400 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                        Самара • Работаем ежедневно с 09:00 до 20:00
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.1] text-white">
+                        Ремонт и ТО автомобилей в Самаре <span class="text-blue-500">без навязывания лишних услуг</span>
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Проводим честную диагностику, называем фиксированную цену до начала работ и согласовываем каждую деталь. Никаких «сюрпризов» в чеке при выдаче машины.
+                    </p>
+
+                    <!-- Кнопки действий -->
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+                        <a href="#booking" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-white bg-brand hover:bg-brand-hover rounded-xl transition shadow-lg shadow-blue-600/30">
+                            Рассчитать стоимость
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="https://t.me/avtoservice63_demo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition">
+                            <svg class="w-5 h-5 mr-2 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                            Написать в Telegram
+                        </a>
+                    </div>
+
+                    <!-- 3 преимущества / бейджа доверия -->
+                    <div class="mt-10 pt-8 border-t border-slate-800/90 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 text-blue-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Гарантия на работы</p>
+                                <p class="text-xs text-slate-400">Фиксируем в заказ-наряде</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 text-blue-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Сроки в день обращения</p>
+                                <p class="text-xs text-slate-400">Большинство работ за 1–3 часа</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 text-blue-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Фото- и видеоотчёт</p>
+                                <p class="text-xs text-slate-400">Показываем поломку в Telegram</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Сетка услуг и прозрачных цен -->
+        <section id="services" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand">Прозрачный прайс-лист</span>
+                        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                            Популярные услуги и цены
+                        </h2>
+                    </div>
+                    <p class="text-sm text-slate-500 max-w-md">
+                        Точная стоимость рассчитывается после осмотра и согласуется с вами до начала ремонта.
+                    </p>
+                </div>
+
+                <!-- Карточки услуг -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Карточка 1 -->
+                    <div class="group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-500/60 hover:bg-white hover:shadow-xl hover:shadow-slate-200/60 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 text-brand flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Компьютерная и механическая диагностика</h3>
+                            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                                Чтение и расшифровка ошибок, проверка датчиков, осмотр двигателя и подвески на подъёмнике.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+                            <span class="text-xl font-extrabold text-slate-900">от 800 ₽</span>
+                            <a href="#booking" class="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1">
+                                Записаться
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-500/60 hover:bg-white hover:shadow-xl hover:shadow-slate-200/60 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 text-brand flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Плановое ТО и замена масла</h3>
+                            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                                Замена масла в ДВС и КПП, всех фильтров, технических жидкостей и проверка ключевых узлов.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+                            <span class="text-xl font-extrabold text-slate-900">от 1 500 ₽</span>
+                            <a href="#booking" class="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1">
+                                Записаться
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3 -->
+                    <div class="group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-500/60 hover:bg-white hover:shadow-xl hover:shadow-slate-200/60 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 text-brand flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Ремонт двигателя и ГРМ</h3>
+                            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                                Замена ремней и цепей ГРМ, прокладок, сальников, устранение течей масла и посторонних шумов.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+                            <span class="text-xl font-extrabold text-slate-900">от 3 500 ₽</span>
+                            <a href="#booking" class="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1">
+                                Записаться
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 4 -->
+                    <div class="group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-500/60 hover:bg-white hover:shadow-xl hover:shadow-slate-200/60 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 text-brand flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Ходовая часть и тормоза</h3>
+                            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                                Замена колодок, дисков, амортизаторов, стоек стабилизатора, шаровых и сайлентблоков.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+                            <span class="text-xl font-extrabold text-slate-900">от 1 200 ₽</span>
+                            <a href="#booking" class="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1">
+                                Записаться
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 5 -->
+                    <div class="group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-500/60 hover:bg-white hover:shadow-xl hover:shadow-slate-200/60 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 text-brand flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Автоэлектрика и инжектор</h3>
+                            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                                Поиск обрывов и утечек тока, ремонт генераторов и стартеров, промывка форсунок и дросселя.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+                            <span class="text-xl font-extrabold text-slate-900">от 1 000 ₽</span>
+                            <a href="#booking" class="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1">
+                                Записаться
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 6 -->
+                    <div class="group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-500/60 hover:bg-white hover:shadow-xl hover:shadow-slate-200/60 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 text-brand flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Подготовка к зиме / сезонный осмотр</h3>
+                            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                                Проверка аккумулятора, плотности антифриза, системы отопления, свечей и состояния резины.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+                            <span class="text-xl font-extrabold text-slate-900">от 900 ₽</span>
+                            <a href="#booking" class="text-sm font-semibold text-brand hover:text-brand-hover inline-flex items-center gap-1">
+                                Записаться
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Как мы работаем (4 шага) -->
+        <section id="process" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand">Простой и понятный процесс</span>
+                    <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                        Как мы работаем
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Шаг 1 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 text-white font-bold text-sm mb-4">01</span>
+                        <h3 class="text-base font-bold text-slate-900">Заявка или звонок</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Описываете проблему или нужное ТО — подбираем удобное время в тот же или следующий день.
+                        </p>
+                    </div>
+
+                    <!-- Шаг 2 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 text-white font-bold text-sm mb-4">02</span>
+                        <h3 class="text-base font-bold text-slate-900">Осмотр и точная смета</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Находим реальную причину неисправности и озвучиваем точную стоимость работ и запчастей.
+                        </p>
+                    </div>
+
+                    <!-- Шаг 3 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 text-white font-bold text-sm mb-4">03</span>
+                        <h3 class="text-base font-bold text-slate-900">Согласование и ремонт</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Приступаем к ремонту только после вашего «ок». По желанию присылаем фото и видео процесса.
+                        </p>
+                    </div>
+
+                    <!-- Шаг 4 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand text-white font-bold text-sm mb-4">04</span>
+                        <h3 class="text-base font-bold text-slate-900">Проверка и выдача с гарантией</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Тестируем автомобиль, выдаём старые детали и оформляем гарантию на выполненные работы.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Интерактивная форма заявки -->
+        <section id="booking" class="py-16 sm:py-24 bg-slate-950 text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <div class="text-center max-w-xl mx-auto mb-8">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Онлайн-запись</span>
+                        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">
+                            Записаться на диагностику или узнать цену
+                        </h2>
+                        <p class="mt-2 text-sm text-slate-400">
+                            Оставьте контакты — мастер перезвонит или напишет в течение 15 минут в рабочее время.
+                        </p>
+                    </div>
+
+                    <!-- Сама форма -->
+                    <form id="leadForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-300 mb-1.5">Ваше имя *</label>
+                                <input type="text" id="name" name="name" required placeholder="Например, Алексей"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+                            </div>
+                            <div>
+                                <label for="contact" class="block text-sm font-medium text-slate-300 mb-1.5">Телефон или Telegram *</label>
+                                <input type="text" id="contact" name="contact" required placeholder="+7 (900) 000-00-00 или @username"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="car" class="block text-sm font-medium text-slate-300 mb-1.5">Марка, модель и год авто <span class="text-slate-500">(необязательно)</span></label>
+                            <input type="text" id="car" name="car" placeholder="Например, Kia Rio 2018"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+                        </div>
+
+                        <div>
+                            <label for="issue" class="block text-sm font-medium text-slate-300 mb-1.5">Кратко опишите задачу или симптомы</label>
+                            <textarea id="issue" name="issue" rows="3" placeholder="Например: нужна замена масла и диагностика стука в передней подвеске"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full sm:w-auto px-8 py-3.5 text-base font-semibold text-white bg-brand hover:bg-brand-hover rounded-xl transition shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 mx-auto">
+                            Отправить заявку
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Блок подтверждения (скрыт до отправки) -->
+                    <div id="formSuccess" class="hidden text-center py-6">
+                        <div class="w-16 h-16 rounded-2xl bg-green-500/15 border border-green-500/30 text-green-400 flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Заявка принята!</h3>
+                        <p class="mt-2 text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+                            В рабочей версии сайта она мгновенно приходит владельцу в Telegram-бот.
+                        </p>
+                        <button type="button" id="resetFormBtn"
+                            class="mt-6 inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition">
+                            Отправить ещё одну заявку
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Компактный подвал / Контакты -->
+    <footer id="contacts" class="bg-slate-950 border-t border-slate-800 text-slate-400 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between gap-8">
+                <!-- Контакты -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-white font-bold text-lg">
+                        АвтоСервис<span class="text-blue-500">63</span>
+                    </div>
+                    <p class="text-sm text-slate-400">г. Самара, ул. Примерная, д. 12Б (бокс №3)</p>
+                    <p class="text-sm text-slate-400">Ежедневно, 09:00–20:00</p>
+                    <p class="text-sm font-semibold text-white pt-1">
+                        <a href="tel:+78460000000" class="hover:text-blue-400 transition">+7 (846) 000-00-00</a>
+                    </p>
+                </div>
+
+                <!-- Мессенджеры -->
+                <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-start sm:items-center gap-3">
+                    <a href="https://t.me/avtoservice63_demo" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-semibold text-white transition">
+                        Telegram
+                    </a>
+                    <a href="https://wa.me/78460000000" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-semibold text-white transition">
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© 2026 АвтоСервис63. Все права защищены.</p>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-400">
+                    Демо-шаблон для портфолио (данные вымышленные)
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Логика формы заявки -->
+    <script>
+        (function () {
+            const form = document.getElementById('leadForm');
+            const successBox = document.getElementById('formSuccess');
+            const resetBtn = document.getElementById('resetFormBtn');
+
+            if (form && successBox && resetBtn) {
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    form.classList.add('hidden');
+                    successBox.classList.remove('hidden');
+                });
+
+                resetBtn.addEventListener('click', function () {
+                    form.reset();
+                    successBox.classList.add('hidden');
+                    form.classList.remove('hidden');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
